@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbarCanvas"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="#212121"
+            app:title="Estudio de Ornamentación"
+            app:titleTextColor="#FFC107"
+            app:navigationIcon="@android:drawable/ic_menu_revert">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:orientation="horizontal">
+                <ImageButton android:id="@+id/btnUndo" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_menu_revert" app:tint="#FFC107" />
+                <ImageButton android:id="@+id/btnRedo" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_menu_revert" android:rotation="180" app:tint="#FFC107" />
+                <ImageButton android:id="@+id/btn3D" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_menu_view" app:tint="#FFC107" />
+                <ImageButton android:id="@+id/btnToggleGrid" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_menu_agenda" app:tint="#FFC107" />
+                <!-- Agregado botón faltante -->
+                <ImageButton android:id="@+id/btnShare" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_menu_share" app:tint="#FFC107" />
+            </LinearLayout>
+        </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <com.example.decomanager.DesignCanvasView
+            android:id="@+id/canvasView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="8dp"
+            android:background="#FFFFFF"
+            android:elevation="4dp"
+            app:layout_constraintBottom_toTopOf="@+id/bottomPanel"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/bottomPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:background="#FFFFFF"
+            android:elevation="16dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <TextView
+                android:id="@+id/tvCanvasInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="8dp"
+                android:text="DETALLES TÉCNICOS"
+                android:textStyle="bold"
+                android:letterSpacing="0.05"
+                android:textSize="14sp"
+                android:textColor="#000000" />
+
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnEditClient" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CLIENTE" android:textStyle="bold" android:textColor="#000000" />
+                    <Button android:id="@+id/btnMirror" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ESPEJO" android:textStyle="bold" android:textColor="#000000" />
+                    <Button android:id="@+id/btnRotate" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GIRAR" android:textStyle="bold" android:textColor="#000000" />
+                    <Button android:id="@+id/btnDuplicate" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="COPIAR" android:textStyle="bold" android:textColor="#000000" />
+                    <Button android:id="@+id/btnCalculate" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="COSTOS" android:textStyle="bold" android:textColor="#FF9800" />
+                    <Button android:id="@+id/btnDelete" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BORRAR" android:textStyle="bold" android:textColor="#D32F2F" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginVertical="4dp"/>
+
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <com.google.android.material.chip.ChipGroup android:id="@+id/chipGroupMaterial" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleSelection="true">
+                        <com.google.android.material.chip.Chip android:id="@+id/chipBlack" style="@style/Widget.MaterialComponents.Chip.Choice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hierro" android:checked="true" android:textColor="#000000" android:textStyle="bold" />
+                        <com.google.android.material.chip.Chip android:id="@+id/chipSteel" style="@style/Widget.MaterialComponents.Chip.Choice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Acero" android:textColor="#000000" android:textStyle="bold" />
+                        <com.google.android.material.chip.Chip android:id="@+id/chipGold" style="@style/Widget.MaterialComponents.Chip.Choice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Oro" android:textColor="#000000" android:textStyle="bold" />
+                        <com.google.android.material.chip.Chip android:id="@+id/chipWhite" style="@style/Widget.MaterialComponents.Chip.Choice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Blanco" android:textSize="10sp" app:chipBackgroundColor="#333333" android:textColor="#FFFFFF"/>
+                    </com.google.android.material.chip.ChipGroup>
+                    <View android:layout_width="1dp" android:layout_height="24dp" android:background="#DDDDDD" android:layout_marginHorizontal="8dp"/>
+                    <Button android:id="@+id/btnPickColor" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="COLOR" android:textStyle="bold" android:textColor="#000000" />
+                    <Spinner android:id="@+id/spinnerGauge" android:layout_width="100dp" android:layout_height="wrap_content" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:scrollbars="none">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnAddBar" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Barrote" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_marginEnd="4dp" android:textColor="#000000" android:textStyle="bold" app:strokeColor="#000000"/>
+                    <Button android:id="@+id/btnAutoBars" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Auto" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_marginEnd="4dp" android:textColor="#FF9800" android:textStyle="bold" app:strokeColor="#FF9800"/>
+                    <Button android:id="@+id/btnAddScroll" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Rizo" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_marginEnd="4dp" android:textColor="#000000" android:textStyle="bold" app:strokeColor="#000000"/>
+                    <Button android:id="@+id/btnAddSpear" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Punta" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_marginEnd="4dp" android:textColor="#000000" android:textStyle="bold" app:strokeColor="#000000"/>
+                    <Button android:id="@+id/btnAddFlower" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Flor" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_marginEnd="4dp" android:textColor="#000000" android:textStyle="bold" app:strokeColor="#000000"/>
+                    <Button android:id="@+id/btnAddLeaf" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Hoja" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_marginEnd="4dp" android:textColor="#000000" android:textStyle="bold" app:strokeColor="#000000"/>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
+                <Button android:id="@+id/btnBackground" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="4dp" android:text="FONDO" app:icon="@android:drawable/ic_menu_gallery" android:backgroundTint="#F5F5F5" android:textColor="#000000" android:textStyle="bold" />
+                <Button android:id="@+id/btnPdf" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.5" android:layout_marginEnd="4dp" android:text="PDF / ENVIAR" app:icon="@android:drawable/ic_menu_share" android:backgroundTint="#FFC107" android:textColor="#000000" android:textStyle="bold" />
+                <Button android:id="@+id/btnSave" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="GUARDAR" app:icon="@android:drawable/ic_menu_save" android:backgroundTint="#212121" android:textColor="#FFFFFF" android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

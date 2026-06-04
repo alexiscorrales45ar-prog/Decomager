@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">DecoManager</string>
+    <string name="new_design">Nuevo Diseño</string>
+    <string name="project_name">Nombre del Proyecto</string>
+    <string name="structure_type">Tipo de Estructura</string>
+    <string name="width_m">Ancho (m)</string>
+    <string name="height_m">Alto (m)</string>
+    <string name="start_visual_design">Comenzar Diseño Visual</string>
+    <string name="empty_designs">No tienes diseños aún.\n¡Presiona + para empezar!</string>
+
+    <string-array name="structure_types">
+        <item>Portón Corredizo</item>
+        <item>Portón Abatible</item>
+        <item>Reja de Ventana</item>
+        <item>Pasamanos / Baranda</item>
+        <item>Puerta Peatonal</item>
+    </string-array>
+</resources>
